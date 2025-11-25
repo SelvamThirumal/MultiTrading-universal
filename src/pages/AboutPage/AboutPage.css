@@ -53,9 +53,6 @@
   }
 }
 
-
-
-
 .about-hero-actions {
   display: flex;
   gap: 1.5rem;
@@ -133,6 +130,7 @@
   position: relative;
   line-height: 1.6;
   color: var(--text-light);
+  text-align: justify; /* ✅ Justify text alignment */
 }
 
 .mission-list li::before {
@@ -143,6 +141,7 @@
   font-weight: bold;
 }
 
+
 .overview-image {
   position: relative;
 }
@@ -152,6 +151,7 @@
   overflow: hidden;
   box-shadow: var(--shadow-xl);
   height: 500px;
+  background-color: rgb(5, 5, 47);
 }
 
 .image-container img {

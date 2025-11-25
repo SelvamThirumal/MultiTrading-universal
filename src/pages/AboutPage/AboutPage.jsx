@@ -80,7 +80,7 @@ const AboutPage = () => {
               <h2>Our Journey</h2>
 
               <p>
-                Founded in {companyInfo.founded}, Universal Ventures Inc
+                Founded in {companyInfo.founded}, Universal Ventures 
                 is a rapidly growing conglomerate with a strong presence in multiple industries.
               </p>
 

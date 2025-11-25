@@ -53,9 +53,9 @@ const About = () => {
     <section id="about" className="about section">
       <div className="container">
         <div className="about-header text-center mb-4">
-          <h2 className="about-title">About Universal Ventures Inc</h2>
+          <h2 className="about-title">About Universal Ventures </h2>
           <p className="about-subtitle">
-            A subsidiary of Fenix Group - Innovating for a Better Tomorrow
+            A subsidiary of Universal Ventures - Universal Group Innovating for a Better Tomorrow
           </p>
         </div>
 
@@ -63,7 +63,7 @@ const About = () => {
           <div className="about-text">
             <h3>Our Journey</h3>
             <p>
-              Founded in 2019, Universal Ventures Inc 
+              Founded in 2019, Universal Ventures 
               is a rapidly growing conglomerate with a strong presence in multiple industries. 
             </p>
             <p>
