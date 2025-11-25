@@ -30,7 +30,7 @@ const Header = () => {
         document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
         sessionStorage.removeItem("scrollToContact");
       }
-    } catch {}
+    } catch { }
   }, []);
 
   const navItems = [
@@ -55,7 +55,7 @@ const Header = () => {
     } else {
       try {
         sessionStorage.setItem("scrollToContact", "1");
-      } catch {}
+      } catch { }
       navigate("/#contact");
     }
     setIsMenuOpen(false);
@@ -91,8 +91,8 @@ const Header = () => {
             />
           </div>
           <div className="logo-text">
-            <span className="logo-main" style={{color:"orange"}}>Universal <span style={{color:""}}>Ventures</span></span>
-            <span className="logo-sub" style={{color:"green"}}>Universal Group</span>
+            <span className="logo-main" style={{ color: "orange" }}>Universal <span style={{ color: "" }}>Ventures</span></span>
+            <span className="logo-sub" style={{ color: "green" }}>Universal Group</span>
           </div>
           <span className="logo-shine" />
         </Link>
@@ -108,9 +108,8 @@ const Header = () => {
             >
               <Link
                 to={item.path}
-                className={`nav-link ${
-                  location.pathname === item.path ? "nav-link-active" : ""
-                } ${activeIndex === index ? "nav-link-hover" : ""}`}
+                className={`nav-link ${location.pathname === item.path ? "nav-link-active" : ""
+                  } ${activeIndex === index ? "nav-link-hover" : ""}`}
               >
                 <span className="nav-text">{item.label}</span>
                 <span className="nav-dot" />
