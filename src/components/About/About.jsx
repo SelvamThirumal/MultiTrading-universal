@@ -68,7 +68,7 @@ const About = () => {
             </p>
             <p>
               Comprising of Partners namely, Manjunath S Chetty, Ahamed Basha and 
-               Universal Ventures Inc has become a trusted 
+               Universal Ventures - Universal group has become a trusted 
               name in construction, exports, interior solutions, trading, travel services, 
               healthcare, automobile care, and more.
             </p>
