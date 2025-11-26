@@ -17,12 +17,24 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // close mobile menu on route change
   useEffect(() => {
+    // This ensures the menu closes whenever the route changes
     setIsMenuOpen(false);
   }, [location]);
 
-  // support “scroll to #contact” from other pages
+  // ⭐ SCROLL FIX LOGIC: Mobile Menu திறக்கும்போது background scroll ஆவதை தடுக்கும்
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.classList.add('body-no-scroll');
+    } else {
+      document.body.classList.remove('body-no-scroll');
+    }
+    // Clean up the class when the component unmounts
+    return () => {
+      document.body.classList.remove('body-no-scroll');
+    };
+  }, [isMenuOpen]);
+
   useEffect(() => {
     try {
       const flag = sessionStorage.getItem("scrollToContact");
@@ -60,7 +72,8 @@ const Header = () => {
       } catch {}
       navigate("/#contact");
     }
-    setIsMenuOpen(false);
+    // Close menu when button is clicked (relevant for mobile CTA)
+    setIsMenuOpen(false); 
   };
 
   const handleNavHover = (i) => setActiveIndex(i);
@@ -74,7 +87,6 @@ const Header = () => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* subtle decorative bg */}
       <div className="header-background">
         <div className="floating-shapes">
           <div className="shape shape-1" />
@@ -84,13 +96,7 @@ const Header = () => {
       </div>
 
       <div className="header-content">
-        {/* logo + brand */}
-        <Link
-          to="/"
-          className="logo"
-          aria-label="Go to homepage"
-          onMouseEnter={() => setIsHovered(true)}
-        >
+        <Link to="/" className="logo" aria-label="Go to homepage">
           <div className="logo-container">
             <img
               src="/images/multi.png"
@@ -98,6 +104,7 @@ const Header = () => {
               className="logo-image"
             />
           </div>
+
           <div className="logo-text">
             <span className="logo-main" style={{ color: "orange" }}>
               Universal <span>Ventures</span>
@@ -108,8 +115,10 @@ const Header = () => {
           </div>
         </Link>
 
-        {/* navigation */}
+        {/* NAV: Added mobile CTA and link click handler */}
         <nav className={`nav ${isMenuOpen ? "nav-open" : ""}`}>
+          
+          {/* Navigation Items */}
           {navItems.map((item, index) => (
             <div
               key={item.path}
@@ -122,6 +131,7 @@ const Header = () => {
                 className={`nav-link ${
                   location.pathname === item.path ? "nav-link-active" : ""
                 } ${activeIndex === index ? "nav-link-hover" : ""}`}
+                onClick={() => setIsMenuOpen(false)} // Closes menu on link click
               >
                 <span className="nav-text">{item.label}</span>
                 <span className="nav-dot" />
@@ -129,10 +139,23 @@ const Header = () => {
               <div className="nav-highlight" />
             </div>
           ))}
+
+          {/* Contact Button inside the mobile menu */}
+          <div className="nav-item-wrapper nav-cta-wrapper">
+             <Button
+                variant="primary"
+                size="large"
+                className="mobile-cta-button"
+                onClick={handleContactClick}
+              >
+                <span className="btn-text">Contact Us</span>
+                <span className="btn-icon">→</span>
+              </Button>
+          </div>
         </nav>
 
-        {/* actions */}
         <div className="header-actions">
+          {/* CTA Button (Desktop Only) */}
           <Button
             variant="primary"
             size="small"
@@ -144,29 +167,18 @@ const Header = () => {
             <div className="btn-shine" />
           </Button>
 
-          {/* round mobile hamburger */}
+          {/* Menu Toggle (Hamburger) */}
           <button
             className={`menu-toggle ${isMenuOpen ? "menu-toggle-open" : ""}`}
             onClick={() => setIsMenuOpen((s) => !s)}
-            aria-expanded={isMenuOpen}
-            aria-label="Toggle menu"
           >
             ☰
           </button>
         </div>
       </div>
 
-      {/* mobile overlay (click to close) */}
       {isMenuOpen && (
-        <div className="mobile-overlay" onClick={() => setIsMenuOpen(false)}>
-          <div className="mobile-menu-background">
-            <div className="mobile-shapes">
-              <div className="mobile-shape m-shape-1" />
-              <div className="mobile-shape m-shape-2" />
-              <div className="mobile-shape m-shape-3" />
-            </div>
-          </div>
-        </div>
+        <div className="mobile-overlay" onClick={() => setIsMenuOpen(false)} />
       )}
     </header>
   );

@@ -56,7 +56,7 @@ const Ventures = () => {
               <div className="venture-image">
                 <img src={venture.image} alt={venture.name} onError={(e) => (e.target.src = "/images/multi.jpeg")} />
                 <div className="venture-overlay">
-                  <div className="venture-number">0{venture.id}</div>
+                  {/* அனிமேஷன் செய்யப்பட்ட எண்கள் இங்கே நீக்கப்பட்டுவிட்டது */}
                 </div>
               </div>
 

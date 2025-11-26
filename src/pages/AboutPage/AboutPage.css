@@ -1,3 +1,11 @@
+/* ========================================================
+   GLOBAL RESETS / BOX-SIZING FIX
+   (Adding this ensures no horizontal scroll due to padding/border)
+   ======================================================== */
+* {
+    box-sizing: border-box;
+}
+
 .about-page {
   padding-top: 80px;
 }
@@ -94,6 +102,9 @@
   line-height: 1.8;
   margin-bottom: 1.5rem;
   color: var(--text-light);
+  /* FIX 1: Our Journey பத்திகளுக்கான alignment மற்றும் width கட்டுப்பாடு */
+  text-align: left; 
+  max-width: 650px; 
 }
 
 .mission-vision {
@@ -130,7 +141,7 @@
   position: relative;
   line-height: 1.6;
   color: var(--text-light);
-  text-align: justify; /* ✅ Justify text alignment */
+  text-align: justify; /* ✅ Justify text alignment for large screens */
 }
 
 .mission-list li::before {
@@ -140,6 +151,19 @@
   color: var(--secondary-gold);
   font-weight: bold;
 }
+
+
+/* --- MOBILE-ONLY IMAGE CONTAINER STYLES (New Element in JSX) --- */
+/* Note: This assumes you have a separate div in your JSX for mobile image display, otherwise this is just setup */
+.overview-mobile-image {
+  /* Hide by default on desktop/large screens */
+  display: none; 
+  margin-top: 3rem; 
+}
+.overview-mobile-image .image-container {
+  height: 400px; 
+}
+/* --- END: MOBILE-ONLY IMAGE CONTAINER STYLES --- */
 
 
 .overview-image {
@@ -390,8 +414,15 @@
     gap: 3rem;
   }
 
+  /* ✅ மாற்றம்: அசல் டெஸ்க்டாப் படத்தை மறைக்க (Image below boxes logic) */
   .overview-image {
-    order: -1;
+    display: none;
+    order: -1; 
+  }
+  
+  /* ✅ மாற்றம்: Mobile-only படத்தை காட்டுக (Image below boxes logic) */
+  .overview-mobile-image {
+    display: block;
   }
 
   .image-container {
@@ -404,6 +435,15 @@
 }
 
 @media (max-width: 768px) {
+  /* ======================================================== */
+  /* ✅ GLOBAL CONTAINER PADDING ADJUSTMENT */
+  /* Note: Assumes a parent container is using the .container class */
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  /* ======================================================== */
+  
   .about-hero {
     height: 50vh;
     min-height: 400px;
@@ -431,8 +471,61 @@
     grid-template-columns: 1fr;
   }
 
+  /* ======================================================== */
+  /* ✅ Our Journey Text - FULL WIDTH & JUSTIFY */
+  /* ======================================================== */
+  .overview-text {
+    width: 100%; /* முழு ஸ்கிரீனை நிரப்ப */
+    max-width: none; /* அகல கட்டுப்பாட்டை நீக்கவும் */
+    margin: 0 auto; /* மையப்படுத்தவும் */
+    padding: 0 1rem; /* ஓரங்களில் சிறிது padding மட்டும் கொடுக்கவும் */
+  }
+
+  .overview-text h2 {
+    text-align: center; /* தலைப்பை மையப்படுத்தவும் */
+  }
+
+  .overview-text p {
+    text-align: justify; /* பத்திகளை justify செய்யவும் */
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* ======================================================== */
+  /* ✅ Mission/Vision Boxes - FULL WIDTH & ATTRACTIVE */
+  /* ======================================================== */
   .mission-vision {
-    gap: 1.5rem;
+    gap: 1rem;
+    margin-top: 2rem;
+    width: 100%; /* முழு ஸ்கிரீனை நிரப்ப */
+    max-width: none; /* அகல கட்டுப்பாட்டை நீக்கவும் */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem; /* ஓரங்களில் சிறிது padding மட்டும் கொடுக்கவும் */
+  }
+  
+  /* கார்டின் அளவு மற்றும் எழுத்துக்களின் அளவு குறைக்கப்படுகிறது */
+  .mission-card {
+    padding: 1.25rem;
+  }
+  
+  .mission-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+    text-align: left; /* தலைப்பை இடதுபுறம் அலைன் செய்கிறோம் */
+  }
+  
+  /* ✅ மாற்றம்: சிறிய திரைகளில் அழகாகத் தெரிய, உள்ளடக்கத்தை இடதுபுறம் அலைன் செய்கிறது */
+  .mission-card p,
+  .mission-list li {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: left; /* உள்ளடக்கத்தை இடதுபுறம் அலைன் செய்கிறோம் */
+  }
+
+  /* Mission list checkmark fix: */
+  .mission-list li {
+    padding-left: 1.5rem; /* Ensure space for checkmark */
   }
 
   .cta-actions {
@@ -472,6 +565,20 @@
 
   .expertise-tags {
     justify-content: center;
+  }
+  
+  /* ✅ மாற்றம்: சிறிய மொபைல் திரைக்கு மேலும் Compact ஆக்கப்படுகிறது */
+  .mission-card {
+    padding: 1rem; 
+  }
+
+  .mission-card h3 {
+    font-size: 1.2rem;
+  }
+  
+  .mission-card p,
+  .mission-list li {
+    font-size: 0.95rem;
   }
 }
 /* -------------------------------------------

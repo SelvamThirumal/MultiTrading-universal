@@ -115,27 +115,16 @@
 .venture-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+  /* ஓவர்லே கிரேடியண்ட் லேசானதாக மாற்றப்பட்டுள்ளது */
+  background: linear-gradient(to top, rgba(0,0,0,0.25), transparent);
   display: flex;
   align-items: flex-end;
   padding: 20px;
   pointer-events: none;
 }
 
-/* Venture number animation */
-.venture-number {
-  font-size: 3.8rem;
-  color: var(--primary-color);
-  font-weight: 900;
-  opacity: 0.9;
-  transform: translateX(-20px);
-  transition: transform var(--transition-medium);
-}
-
-/* Slide number on hover */
-.venture-card:hover .venture-number {
-  transform: translateX(0);
-}
+/* Venture number animation நீக்கப்பட்டுவிட்டது */
+/* Venture number animation நீக்கப்பட்டுவிட்டது */
 
 /* ===========================
    CARD CONTENT

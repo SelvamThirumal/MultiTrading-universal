@@ -17,10 +17,8 @@ const VenturesPage = () => {
     // add categories if needed
   ]
 
-  const filteredVentures =
-    activeCategory === 'all'
-      ? ventures
-      : ventures.filter((venture) => venture.category === activeCategory)
+  // Filter நீக்கப்பட்டதால், இது எப்போதும் அனைத்து வென்ச்சர்களையும் காண்பிக்கும்
+  const filteredVentures = ventures 
 
   useEffect(() => {
     initRevealAnimations()
@@ -108,26 +106,14 @@ const VenturesPage = () => {
         </div>
       </section>
 
-      {/* VENTURE FILTER */}
+      {/* VENTURE LIST (Filter Controls நீக்கப்பட்டுவிட்டன) */}
       <section className="ventures-filter-section section">
         <div className="container">
           <div className="section-header text-center mb-4">
             <h2>Explore Our Ventures</h2>
             <p>Discover our diverse portfolio of businesses</p>
           </div>
-
-          <div className="filter-controls">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                className={`filter-btn ${activeCategory === category.id ? 'active' : ''}`}
-                onClick={() => setActiveCategory(category.id)}
-              >
-                {category.name}
-              </button>
-            ))}
-          </div>
-
+          
           <div className="ventures-grid">
             {filteredVentures.map((venture) => (
               <Card key={venture.id} hover className="venture-card reveal">
@@ -138,17 +124,19 @@ const VenturesPage = () => {
                     onError={(e) => (e.target.src = '/images/multi.jpeg')}
                   />
 
-                  <div className="venture-overlay">
-                    <div className="venture-number">0{venture.id}</div>
+                  {/* Category Tags நீக்கப்பட்டுவிட்டது */}
+                  {/* <div className="venture-category-wrapper"> 
                     <span className="venture-category">{venture.category}</span>
-                  </div>
+                  </div> */}
+
+                  {/* Overlay இனி அனிமேஷன் செய்யப்படாது, இது ஒரு காலி ஓவர்லே-யாக இருக்கும் */}
+                  <div className="venture-overlay"></div>
                 </div>
 
                 <CardBody>
                   <h3 className="venture-name">{venture.name}</h3>
                   <p className="venture-description">{venture.description}</p>
 
-                  {/* UPDATED BUTTONS - Learn More now routes to /about */}
                   <div className="venture-actions">
                     <Link to="/about">
                       <Button variant="primary" size="small">
@@ -172,12 +160,8 @@ const VenturesPage = () => {
 
           {filteredVentures.length === 0 && (
             <div className="no-results text-center">
-              <h3>No ventures found in this category</h3>
-              <p>Please select a different category to view our ventures.</p>
-
-              <Button variant="primary" onClick={() => setActiveCategory('all')}>
-                View All Ventures
-              </Button>
+              <h3>No ventures found</h3>
+              <p>The venture list is currently empty.</p>
             </div>
           )}
         </div>
@@ -218,7 +202,6 @@ const VenturesPage = () => {
             <p>Let's discuss how we can work together to achieve mutual success</p>
 
             <div className="cta-actions">
-              {/* START PARTNERSHIP -> use Link to navigate reliably */}
               <Button
                 variant="primary"
                 size="small"
@@ -231,7 +214,6 @@ const VenturesPage = () => {
               <Link to="/about">
                 <Button variant="secondary" size="large">
                   Learn About Us
-
                 </Button>
               </Link>
             </div>

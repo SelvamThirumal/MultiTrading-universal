@@ -85,8 +85,8 @@ const AboutPage = () => {
               </p>
 
               <p>
-                Comprising of partners Manjunath S Chetty, Ahamed Basha and Col Chennakeshava Rao,
-                Universal MultiTrading Inc has become a trusted name across construction, exports,
+                Comprising of partners Manjunath S Chetty, Ahamed Basha,
+                Universal ventures - Universal group has become a trusted name across construction, exports,
                 trading, interiors, travel, healthcare, and more.
               </p>
 
@@ -111,8 +111,20 @@ const AboutPage = () => {
                 </Card>
 
               </div>
+              
+              {/* ✅ சேர்க்கப்பட்டது: Mobile-only Image container after Mission/Vision */}
+              <div className="overview-mobile-image reveal">
+                <div className="image-container">
+                  <img
+                    src="/images/fenix-multitrading.jpeg"
+                    alt="Universal MultiTrading Inc Office"
+                    onError={(e) => e.target.src = '/images/fenix-multitrading.jpeg'}
+                  />
+                </div>
+              </div>
             </div>
 
+            {/* ✅ அசல் டெஸ்க்டாப் படப் பகுதி (இது CSS-ல் மொபைலுக்கு மறைக்கப்படும்) */}
             <div className="overview-image reveal">
               <div className="image-container">
                 <img
